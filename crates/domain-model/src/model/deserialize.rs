@@ -24,6 +24,12 @@ pub fn deserialize_attribute_value(
         (AttributeType::Integer, true) => {
             AttributeValue::Integer(Cardinality::Unbounded(value.unwrap()))
         }
+        (AttributeType::Boolean, false) => {
+            AttributeValue::Boolean(Cardinality::Singleton(value.unwrap()))
+        }
+        (AttributeType::Boolean, true) => {
+            AttributeValue::Boolean(Cardinality::Unbounded(value.unwrap()))
+        }
         (AttributeType::DateTime, false) => {
             AttributeValue::DateTime(Cardinality::Singleton(value.unwrap()))
         }

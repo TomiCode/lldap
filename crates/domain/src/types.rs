@@ -143,6 +143,8 @@ impl From<AttributeValue> for Serialized {
             AttributeValue::String(Cardinality::Unbounded(l)) => Serialized::from(l),
             AttributeValue::Integer(Cardinality::Singleton(i)) => Serialized::from(i),
             AttributeValue::Integer(Cardinality::Unbounded(l)) => Serialized::from(l),
+            AttributeValue::Boolean(Cardinality::Singleton(b)) => Serialized::from(b),
+            AttributeValue::Boolean(Cardinality::Unbounded(l)) => Serialized::from(l),
             AttributeValue::JpegPhoto(Cardinality::Singleton(p)) => Serialized::from(p),
             AttributeValue::JpegPhoto(Cardinality::Unbounded(l)) => Serialized::from(l),
             AttributeValue::DateTime(Cardinality::Singleton(dt)) => Serialized::from(dt),
@@ -452,6 +454,7 @@ impl<T: Clone> Cardinality<T> {
 pub enum AttributeValue {
     String(Cardinality<String>),
     Integer(Cardinality<i64>),
+    Boolean(Cardinality<bool>),
     JpegPhoto(Cardinality<JpegPhoto>),
     DateTime(Cardinality<NaiveDateTime>),
 }
@@ -461,6 +464,7 @@ impl AttributeValue {
         match self {
             Self::String(_) => AttributeType::String,
             Self::Integer(_) => AttributeType::Integer,
+            Self::Boolean(_) => AttributeType::Boolean,
             Self::JpegPhoto(_) => AttributeType::JpegPhoto,
             Self::DateTime(_) => AttributeType::DateTime,
         }
@@ -507,6 +511,17 @@ impl From<i64> for AttributeValue {
 impl From<Vec<i64>> for AttributeValue {
     fn from(l: Vec<i64>) -> Self {
         AttributeValue::Integer(Cardinality::Unbounded(l))
+    }
+}
+
+impl From<bool> for AttributeValue {
+    fn from(b: bool) -> Self {
+        AttributeValue::Boolean(Cardinality::Singleton(b))
+    }
+}
+impl From<Vec<bool>> for AttributeValue {
+    fn from(l: Vec<bool>) -> Self {
+        AttributeValue::Boolean(Cardinality::Unbounded(l))
     }
 }
 
@@ -611,6 +626,7 @@ impl From<&GroupId> for Value {
 pub enum AttributeType {
     String,
     Integer,
+    Boolean,
     JpegPhoto,
     DateTime,
 }

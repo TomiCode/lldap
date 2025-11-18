@@ -14,6 +14,7 @@ pub fn deserialize_attribute_value(
             .parse::<i64>()
             .with_context(|| format!("Invalid integer value {value}"))
     };
+    let parse_bool = |value: &String| -> Result<bool> { Ok(value == "1") };
     let parse_date = |value: &String| -> Result<chrono::NaiveDateTime> {
         Ok(chrono::DateTime::parse_from_rfc3339(value)
             .with_context(|| format!("Invalid date value {value}"))?
@@ -28,6 +29,10 @@ pub fn deserialize_attribute_value(
         (AttributeType::Integer, false) => (parse_int(&value[0])?).into(),
         (AttributeType::Integer, true) => {
             (value.iter().map(parse_int).collect::<Result<Vec<_>>>()?).into()
+        }
+        (AttributeType::Boolean, false) => (parse_bool(&value[0])?).into(),
+        (AttributeType::Boolean, true) => {
+            (value.iter().map(parse_bool).collect::<Result<Vec<_>>>()?).into()
         }
         (AttributeType::DateTime, false) => (parse_date(&value[0])?).into(),
         (AttributeType::DateTime, true) => {

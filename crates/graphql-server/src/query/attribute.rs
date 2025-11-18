@@ -117,6 +117,10 @@ pub fn serialize_attribute_to_graphql(attribute_value: &DomainAttributeValue) ->
         DomainAttributeValue::Integer(Cardinality::Unbounded(l)) => {
             l.iter().map(|i| i.to_string()).collect()
         }
+        DomainAttributeValue::Boolean(Cardinality::Singleton(b)) => vec![b.to_string()],
+        DomainAttributeValue::Boolean(Cardinality::Unbounded(l)) => {
+            l.iter().map(|b| b.to_string()).collect()
+        }
         DomainAttributeValue::DateTime(Cardinality::Singleton(dt)) => vec![convert_date(dt)],
         DomainAttributeValue::DateTime(Cardinality::Unbounded(l)) => {
             l.iter().map(convert_date).collect()

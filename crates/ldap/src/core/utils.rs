@@ -350,6 +350,12 @@ pub fn get_custom_attribute(
                 // LDAP integers are encoded as strings.
                 .map(|i| i.to_string().into_bytes())
                 .collect(),
+            AttributeValue::Boolean(Cardinality::Singleton(b)) => {
+                vec![b.clone().to_string().into_bytes()]
+            }
+            AttributeValue::Boolean(Cardinality::Unbounded(l)) => {
+                l.iter().map(|b| b.to_string().into_bytes()).collect()
+            }
             AttributeValue::JpegPhoto(Cardinality::Singleton(p)) => {
                 vec![p.clone().into_bytes()]
             }
